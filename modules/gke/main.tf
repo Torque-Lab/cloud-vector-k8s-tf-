@@ -9,6 +9,8 @@ resource "google_container_cluster" "cloud-vector-gke-cluster" {
   network    = var.network
   subnetwork = var.subnet
   networking_mode = "VPC_NATIVE"
+  deletion_protection = false # doing to destroy cluster
+  
 
   private_cluster_config {
     enable_private_nodes    = var.enable_private_nodes
